@@ -172,14 +172,16 @@ h1 {
 }
 
 .number-buttons {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: clamp(3px, 1vw, 6px);
+  width: 100%;
 }
 
 .number-button {
-  width: 48px;
+  min-width: 0;
+  touch-action: manipulation;
   height: 48px;
   font-size: 20px;
   font-weight: 600;
@@ -333,4 +335,12 @@ h1 {
 
 .celebration-button:hover {
   background: rgba(255, 255, 255, 0.15);
+}
+@media (max-width: 480px) {
+  body { padding-top: 16px; }
+  .game-container { padding: 0 10px; gap: 12px; }
+  .action-button { padding: 10px; }
+  .size-selector, .difficulty-selector { gap: 6px; }
+  .size-button, .difficulty-button { padding: 14px clamp(6px, 2vw, 10px); font-size: 16px; }
+  .overlay-content h2 { font-size: clamp(20px, 7vw, 30px); }
 }
