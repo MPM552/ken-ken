@@ -112,7 +112,7 @@ export function updateHighlights() {
     const matches = findMatchingNumbers(row, col);
     for (const match of matches) {
       const el = getCellElement(match.row, match.col);
-      if (el) el.classList.add("cell-highlighted");
+      if (el) el.classList.add("cell-highlight");
     }
 
     const dupes = findDuplicates(row, col);
